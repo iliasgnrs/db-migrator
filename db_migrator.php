@@ -270,43 +270,43 @@ if (isset($performance_profiles[$performance_profile])) {
 <style>
 /* ===== CSS VARIABLES ===== */
 :root {
-    --color-primary: #4f46e5;
-    --color-primary-hover: #4338ca;
-    --color-primary-light: #eef2ff;
-    --color-success: #16a34a;
-    --color-success-light: #f0fdf4;
-    --color-danger: #dc2626;
-    --color-danger-light: #fef2f2;
-    --color-warning: #d97706;
-    --color-warning-light: #fffbeb;
-    --color-info: #2563eb;
-    --color-info-light: #eff6ff;
-    --color-bg: #f8fafc;
-    --color-surface: #ffffff;
-    --color-surface-hover: #f1f5f9;
-    --color-border: #e2e8f0;
-    --color-text: #1e293b;
-    --color-text-secondary: #64748b;
-    --color-text-muted: #94a3b8;
-    --color-progress-bg: #e2e8f0;
-    --color-progress-fill: #4f46e5;
+    --color-primary: #f51ee3;
+    --color-primary-hover: #d01ac1;
+    --color-primary-light: #3d0a39;
+    --color-success: #22c55e;
+    --color-success-light: #052e16;
+    --color-danger: #ef4444;
+    --color-danger-light: #450a0a;
+    --color-warning: #f59e0b;
+    --color-warning-light: #451a03;
+    --color-info: #3b82f6;
+    --color-info-light: #172554;
+    --color-bg: #1f1f1f;
+    --color-surface: #2a2a2a;
+    --color-surface-hover: #333333;
+    --color-border: #3a3a3a;
+    --color-text: #e8e8e8;
+    --color-text-secondary: #a0a0a0;
+    --color-text-muted: #6b6b6b;
+    --color-progress-bg: #3a3a3a;
+    --color-progress-fill: #f51ee3;
     --radius-sm: 6px;
     --radius-md: 8px;
     --radius-lg: 12px;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
-    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4), 0 2px 4px -2px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -4px rgba(0,0,0,0.3);
     --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'Consolas', monospace;
     --transition: 200ms ease;
 }
 
-/* Dark mode */
+/* Dark mode — subtle refinement for very dark environments */
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-primary: #818cf8;
-        --color-primary-hover: #6366f1;
-        --color-primary-light: #1e1b4b;
+        --color-primary: #f51ee3;
+        --color-primary-hover: #ff4eef;
+        --color-primary-light: #1a0a18;
         --color-success: #4ade80;
         --color-success-light: #052e16;
         --color-danger: #f87171;
@@ -315,18 +315,18 @@ if (isset($performance_profiles[$performance_profile])) {
         --color-warning-light: #451a03;
         --color-info: #60a5fa;
         --color-info-light: #172554;
-        --color-bg: #0f172a;
-        --color-surface: #1e293b;
-        --color-surface-hover: #334155;
-        --color-border: #334155;
-        --color-text: #f1f5f9;
-        --color-text-secondary: #94a3b8;
-        --color-text-muted: #64748b;
-        --color-progress-bg: #334155;
-        --color-progress-fill: #818cf8;
-        --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
-        --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.3);
-        --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3);
+        --color-bg: #111111;
+        --color-surface: #1a1a1a;
+        --color-surface-hover: #252525;
+        --color-border: #333333;
+        --color-text: #f0f0f0;
+        --color-text-secondary: #a0a0a0;
+        --color-text-muted: #606060;
+        --color-progress-bg: #333333;
+        --color-progress-fill: #f51ee3;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+        --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.5), 0 2px 4px -2px rgba(0,0,0,0.4);
+        --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.5), 0 4px 6px -4px rgba(0,0,0,0.4);
     }
 }
 
@@ -364,7 +364,7 @@ a:hover {
 
 /* ===== HEADER ===== */
 .app-header {
-    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    background: linear-gradient(135deg, var(--color-primary), #a3159a);
     color: #fff;
     border-radius: var(--radius-lg);
     padding: 1.5rem 2rem;
@@ -669,7 +669,7 @@ a:hover {
 }
 .progress-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-progress-fill), #7c3aed);
+    background: linear-gradient(90deg, var(--color-progress-fill), #a3159a);
     border-radius: 9999px;
     transition: width 0.4s ease;
     position: relative;

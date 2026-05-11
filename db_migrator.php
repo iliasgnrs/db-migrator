@@ -918,12 +918,6 @@ a:hover {
         $error = true;
     }
 
-    // Check if mysqli extension is available
-    if (!$error && !function_exists('mysqli_connect')) {
-        echo '<div class="inline-message error">There is no mySQLi extension found in your PHP installation. You can use an older Bigdump version if your PHP supports mySQL extension.</div>';
-        $error = true;
-    }
-
     // Calculate PHP max upload size
     if (!$error) {
         $upload_max_filesize = ini_get('upload_max_filesize');
@@ -966,30 +960,35 @@ a:hover {
         }
     }
 
-    // ===== DATABASE CONNECTION =====
+    // ===== DATABASE CONNECTION (only when importing) =====
     $mysqli = null;
-    if (!$error && !TESTMODE) {
-        $mysqli = new mysqli($db_server, $db_username, $db_password, $db_name);
-
-        if (mysqli_connect_error()) {
-            echo '<div class="inline-message error">Database connection failed: ' . hsc(mysqli_connect_error()) . '</div>';
-            echo '<div class="inline-message info">Edit the database settings in DB Migrator configuration, or contact your database provider.</div>';
+    if (!$error && !TESTMODE && isset($input['start'])) {
+        if (!function_exists('mysqli_connect')) {
+            echo '<div class="inline-message error">The mySQLi extension is not installed. Please enable the mysqli PHP extension to import data.</div>';
             $error = true;
-        }
-        if (!$error && $db_connection_charset !== '') {
-            $mysqli->query("SET NAMES $db_connection_charset");
-        }
-        if (!$error) {
-            mysqli_report(MYSQLI_REPORT_OFF);
-        }
-        if (!$error && isset($pre_query) && count($pre_query) > 0) {
-            foreach ($pre_query as $pre_query_value) {
-                if (!$mysqli->query($pre_query_value)) {
-                    echo '<div class="inline-message error">Error with pre-query.</div>';
-                    echo '<div class="inline-message error">Query: ' . trim(nl2br(hsc($pre_query_value))) . '</div>';
-                    echo '<div class="inline-message error">MySQL: ' . hsc((string)$mysqli->error) . '</div>';
-                    $error = true;
-                    break;
+        } else {
+            $mysqli = new mysqli($db_server, $db_username, $db_password, $db_name);
+
+            if (mysqli_connect_error()) {
+                echo '<div class="inline-message error">Database connection failed: ' . hsc(mysqli_connect_error()) . '</div>';
+                echo '<div class="inline-message info">Edit the database settings in DB Migrator configuration, or contact your database provider.</div>';
+                $error = true;
+            }
+            if (!$error && $db_connection_charset !== '') {
+                $mysqli->query("SET NAMES $db_connection_charset");
+            }
+            if (!$error) {
+                mysqli_report(MYSQLI_REPORT_OFF);
+            }
+            if (!$error && isset($pre_query) && count($pre_query) > 0) {
+                foreach ($pre_query as $pre_query_value) {
+                    if (!$mysqli->query($pre_query_value)) {
+                        echo '<div class="inline-message error">Error with pre-query.</div>';
+                        echo '<div class="inline-message error">Query: ' . trim(nl2br(hsc($pre_query_value))) . '</div>';
+                        echo '<div class="inline-message error">MySQL: ' . hsc((string)$mysqli->error) . '</div>';
+                        $error = true;
+                        break;
+                    }
                 }
             }
         }
